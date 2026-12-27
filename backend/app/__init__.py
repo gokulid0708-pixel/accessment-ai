@@ -1,0 +1,1 @@
+"""ACCESSMATE AI backend package."""

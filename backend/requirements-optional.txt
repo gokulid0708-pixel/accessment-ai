@@ -1,0 +1,6 @@
+# Optional production / enhanced adapters
+# Install when connecting external MongoDB, Tesseract OCR, or Whisper:
+motor>=3.6.0,<4.0.0           # Apache-2.0 (MongoDB async driver)
+pytesseract>=0.3.13,<1.0.0    # Apache-2.0 (requires Tesseract binary on system)
+# pymupdf>=1.24.0             # AGPL-3.0 (optional PDF renderer/extractor; review license before commercial use)
+# openai-whisper              # MIT (optional local STT fallback; requires PyTorch + ffmpeg)

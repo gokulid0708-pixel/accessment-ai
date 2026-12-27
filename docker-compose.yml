@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_MODE: mongodb
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB_NAME: accessmate_ai
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+    depends_on:
+      - mongo
+    volumes:
+      - upload_data:/app/data/private_uploads
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  upload_data:

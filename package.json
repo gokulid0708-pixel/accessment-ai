@@ -1,0 +1,16 @@
+{
+  "name": "accessmate-ai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ACCESSMATE AI — Multilingual Digital Accessibility and Public Service Assistance Platform",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "node scripts/dev.mjs --frontend-only",
+    "dev:backend": "node scripts/dev.mjs --backend-only",
+    "test:backend": "backend\\.venv\\Scripts\\python.exe -m pytest backend -v",
+    "test:frontend": "frontend\\node_modules\\.bin\\vitest.cmd run --root frontend",
+    "check:i18n": "node scripts/check_i18n.mjs",
+    "build": "frontend\\node_modules\\.bin\\vite.cmd build frontend"
+  }
+}

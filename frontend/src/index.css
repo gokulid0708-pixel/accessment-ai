@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --am-bg: #f3f6fa;
+  --am-surface: #ffffff;
+  --am-text: #122b48;
+  --am-muted: #475569;
+  --am-border: #d6e1ec;
+  --am-primary: #122b48;
+  --am-teal: #237a70;
+  --am-accent: #f1b84b;
+  --am-focus: #237a70;
+  --am-text-scale: 1;
+}
+
+/* High contrast WCAG 2.2 AA+ mode */
+html.high-contrast {
+  --am-bg: #000000;
+  --am-surface: #0b0f14;
+  --am-text: #ffffff;
+  --am-muted: #e2e8f0;
+  --am-border: #f1b84b;
+  --am-primary: #f1b84b;
+  --am-teal: #4fd1c5;
+  --am-focus: #f1b84b;
+}
+
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast .bg-white,
+html.high-contrast .bg-surface-card,
+html.high-contrast .bg-surface {
+  background-color: #0b0f14 !important;
+  color: #ffffff !important;
+  border-color: #f1b84b !important;
+}
+
+html.high-contrast .text-navy,
+html.high-contrast .text-slate-900,
+html.high-contrast .text-slate-800,
+html.high-contrast .text-slate-700 {
+  color: #ffffff !important;
+}
+
+html.high-contrast .text-slate-600,
+html.high-contrast .text-slate-500 {
+  color: #e2e8f0 !important;
+}
+
+html.high-contrast button,
+html.high-contrast a,
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  border-color: #f1b84b;
+}
+
+/* Adaptive text scaling */
+html {
+  font-size: calc(16px * var(--am-text-scale, 1));
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", "Noto Sans Tamil", "Noto Sans Devanagari", system-ui, sans-serif;
+  background-color: var(--am-bg);
+  color: var(--am-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reduced motion support */
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible accessible focus indicators */
+:focus-visible {
+  outline: 3px solid var(--am-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: #122b48;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: top 120ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Touch targets (minimum 44x44px target for accessibility) */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 min-h-[44px] text-sm font-semibold text-white shadow-card transition hover:bg-navy-600 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-3 min-h-[44px] text-sm font-semibold text-white shadow-card transition hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-navy-100 bg-white px-5 py-3 min-h-[44px] text-sm font-semibold text-navy transition hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 min-h-[44px] text-sm font-semibold text-navy transition hover:bg-amber-400 disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-2xl border border-navy-100 bg-white p-5 shadow-card;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 min-h-[44px] text-base text-navy placeholder:text-slate-400 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20;
+  }
+  .badge-verified {
+    @apply inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700 border border-teal-100;
+  }
+  .badge-sample {
+    @apply inline-flex items-center gap-1 rounded-full bg-accent-50 px-2.5 py-1 text-xs font-semibold text-accent-700 border border-accent-100;
+  }
+}
