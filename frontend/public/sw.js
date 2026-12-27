@@ -1,6 +1,6 @@
-/* ACCESSMATE AI Offline-Friendly Service Worker (App Shell + Public Service Cache) */
-const CACHE_NAME = "accessmate-ai-v1";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon.svg"];
+/* ACCESSMATE AI Offline-Friendly Service Worker (Network-first HTML, Public API Cache) */
+const CACHE_NAME = "accessmate-ai-v2";
+const APP_SHELL = ["/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -23,25 +23,29 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  // Network-first for public service directory API so previously viewed services remain available offline
-  if (url.pathname.startsWith("/api/services")) {
+
+  // Never cache private authenticated API routes
+  if (url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/services")) {
+    return;
+  }
+
+  // Network-first for HTML navigations & public service data so new deployments appear immediately
+  if (request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html") || url.pathname.startsWith("/api/services")) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => caches.match(request).then((c) => c || caches.match("/index.html")))
     );
     return;
   }
 
-  // Do NOT cache private authenticated API routes (documents, auth, admin, applications)
-  if (url.pathname.startsWith("/api/")) {
-    return;
-  }
-
+  // Cache-first for hashed static JS/CSS/icon assets
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetched = fetch(request)
@@ -52,7 +56,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => cached || caches.match("/index.html"));
+        .catch(() => cached);
       return cached || fetched;
     })
   );
