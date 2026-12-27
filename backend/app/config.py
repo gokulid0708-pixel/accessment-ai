@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import secrets
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -62,15 +63,11 @@ class Settings:
     )
     mongodb_uri: str = field(default_factory=lambda: os.getenv("MONGODB_URI", "").strip())
     mongodb_db_name: str = field(default_factory=lambda: os.getenv("MONGODB_DB_NAME", "accessmate_ai").strip())
-    sqlite_db_path: Path = field(
-        default_factory=lambda: _resolve_path(os.getenv("SQLITE_DB_PATH", "data/accessmate.db"))
-    )
+    sqlite_db_path: Path = field(default_factory=lambda: _default_sqlite_path())
 
     # Private document storage
     storage_provider: str = field(default_factory=lambda: os.getenv("STORAGE_PROVIDER", "local").strip().lower())
-    local_storage_dir: Path = field(
-        default_factory=lambda: _resolve_path(os.getenv("LOCAL_STORAGE_DIR", "data/private_uploads"))
-    )
+    local_storage_dir: Path = field(default_factory=lambda: _default_storage_dir())
     max_upload_mb: int = field(default_factory=lambda: int(os.getenv("MAX_UPLOAD_MB", "10")))
 
     # AI / LLM provider adapter
@@ -112,6 +109,24 @@ class Settings:
         return self.app_env.lower() == "production"
 
 
+def _default_sqlite_path() -> Path:
+    explicit = os.getenv("SQLITE_DB_PATH")
+    if explicit:
+        return _resolve_path(explicit)
+    if os.getenv("VERCEL"):
+        return Path(tempfile.gettempdir()) / "accessmate_ai" / "accessmate.db"
+    return _resolve_path("data/accessmate.db")
+
+
+def _default_storage_dir() -> Path:
+    explicit = os.getenv("LOCAL_STORAGE_DIR")
+    if explicit:
+        return _resolve_path(explicit)
+    if os.getenv("VERCEL"):
+        return Path(tempfile.gettempdir()) / "accessmate_ai" / "private_uploads"
+    return _resolve_path("data/private_uploads")
+
+
 def _resolve_path(raw: str) -> Path:
     p = Path(raw)
     if p.is_absolute():
@@ -124,10 +139,16 @@ def _resolve_path(raw: str) -> Path:
 
 def _ephemeral_dev_secret() -> str:
     env = os.getenv("APP_ENV", "development").lower()
-    if env == "production":
+    on_vercel = bool(os.getenv("VERCEL"))
+    if env == "production" and not on_vercel:
         raise RuntimeError("JWT_SECRET environment variable must be set in production.")
-    # Persist dev-only generated secret inside data/.dev_jwt_secret so restarts keep sessions valid
-    secret_file = BASE_DIR / "data" / ".dev_jwt_secret"
+    # On Vercel without JWT_SECRET set, use an ephemeral per-instance secret in /tmp
+    # (Users should set JWT_SECRET in Vercel Environment Variables for persistent sessions!)
+    secret_file = (
+        Path(tempfile.gettempdir()) / "accessmate_ai" / ".ephemeral_jwt_secret"
+        if on_vercel
+        else (BASE_DIR / "data" / ".dev_jwt_secret")
+    )
     try:
         secret_file.parent.mkdir(parents=True, exist_ok=True)
         if secret_file.exists():

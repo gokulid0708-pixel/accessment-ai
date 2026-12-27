@@ -162,12 +162,24 @@ def create_app() -> FastAPI:
 
     @app.get(f"{prefix}/health", tags=["Health"])
     async def health(request: Request) -> dict[str, Any]:
+        import os
+
         repo = request.app.state.repo
         db_ok = await repo.ping()
+        if repo.mode == "mongodb":
+            persistence = "persistent_mongodb"
+        elif os.getenv("VERCEL"):
+            persistence = "ephemeral_serverless_tmp"
+        else:
+            persistence = "local_disk_sqlite"
         return {
             "status": "ok" if db_ok else "degraded",
             "app": settings.app_name,
-            "database": {"mode": repo.mode, "connected": db_ok},
+            "database": {
+                "mode": repo.mode,
+                "connected": db_ok,
+                "persistence": persistence,
+            },
             "ai": {
                 "llm_configured": llm_adapter.is_configured,
                 "bhashini_configured": bhashini_adapter.is_configured,
