@@ -71,7 +71,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
         }
       }
     } catch {
-      // keep default error message
+      if (response.status === 405 && !import.meta.env.VITE_API_BASE_URL) {
+        message =
+          "Backend API is not connected to this deployment yet. Set VITE_API_BASE_URL in Vercel Environment Variables to your live FastAPI backend URL (e.g. Render), then redeploy.";
+      }
     }
     throw new ApiError(message, response.status, data);
   }
