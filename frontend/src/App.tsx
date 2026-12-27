@@ -23,14 +23,35 @@ import {
   SupportRequestPage,
 } from "./pages/SettingsAndSupportPages";
 import { AdminDashboardPage } from "./pages/AdminPages";
+import { useAuth } from "./contexts/AuthContext";
+import { useAccessibility } from "./contexts/AccessibilityContext";
+import { t } from "./lib/i18n";
+
+const EntryRoute: React.FC = () => {
+  const { user, loading } = useAuth();
+  const { settings } = useAccessibility();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-surface flex items-center justify-center p-6">
+        <p role="status" className="text-sm font-medium text-navy">
+          {t(settings.language, "loading")}
+        </p>
+      </div>
+    );
+  }
+
+  return user ? <Navigate to="/dashboard" replace /> : <LoginPage />;
+};
 
 export const App: React.FC = () => {
   return (
     <Routes>
-      {/* Standalone entry, onboarding & auth screens */}
-      <Route path="/" element={<WelcomePage />} />
-      <Route path="/onboarding" element={<OnboardingPage />} />
+      {/* Login-first entry route; redirects authenticated users to Home/Dashboard */}
+      <Route path="/" element={<EntryRoute />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/welcome" element={<WelcomePage />} />
+      <Route path="/onboarding" element={<OnboardingPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />

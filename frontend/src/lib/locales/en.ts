@@ -3,7 +3,6 @@ export const en: Record<string, string> = {
   brand: "ACCESSMATE AI",
   tagline: "Technology Without Barriers",
   skipToContent: "Skip to main content",
-  hackathonBadge: "KG HackForge · Problem Statement #10 — The Digital Barrier",
   footerText: "ACCESSMATE AI — Technology Without Barriers · Web Application",
   footerPromises: "Zero fake approvals · User owns every document · WCAG 2.2 AA target",
   offlineBanner: "You are offline. Previously viewed public services remain available. Live AI features require internet.",

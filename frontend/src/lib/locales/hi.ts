@@ -3,7 +3,6 @@ export const hi: Record<string, string> = {
   brand: "ACCESSMATE AI",
   tagline: "बाधाओं के बिना तकनीक",
   skipToContent: "मुख्य सामग्री पर जाएं",
-  hackathonBadge: "KG HackForge · समस्या विवरण #10 — डिजिटल बाधा",
   footerText: "ACCESSMATE AI — बाधाओं के बिना तकनीक · वेब एप्लिकेशन",
   footerPromises: "कोई नकली स्वीकृति नहीं · हर दस्तावेज़ आपका निजी · WCAG 2.2 AA लक्ष्य",
   offlineBanner: "आप ऑफ़लाइन हैं। पहले देखी गई सेवाएँ उपलब्ध हैं। लाइव AI के लिए इंटरनेट आवश्यक है।",

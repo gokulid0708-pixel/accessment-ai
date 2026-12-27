@@ -3,7 +3,6 @@ export const ta: Record<string, string> = {
   brand: "ACCESSMATE AI",
   tagline: "தடைகள் இல்லாத தொழில்நுட்பம்",
   skipToContent: "முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்",
-  hackathonBadge: "KG HackForge · சிக்கல் அறிக்கை #10 — டிஜிட்டல் தடை",
   footerText: "ACCESSMATE AI — தடைகள் இல்லாத தொழில்நுட்பம் · இணைய பயன்பாடு",
   footerPromises: "போலி ஒப்புதல்கள் இல்லை · ஆவணங்கள் உங்களுக்கே சொந்தம் · WCAG 2.2 AA இலக்கு",
   offlineBanner: "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். முன்பு பார்த்த பொது சேவைகள் கிடைக்கும். நேரடி AI சேவைக்கு இணையம் தேவை.",

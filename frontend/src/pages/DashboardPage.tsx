@@ -124,7 +124,7 @@ export const DashboardPage: React.FC = () => {
 
       <UniversalNavigator activeStep="discover" />
 
-      <section aria-label={t(lang, "quickSettingsTitle")} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <section aria-label={t(lang, "quickSettingsTitle")} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
         {[
           { to: "/services", icon: Compass, title: t(lang, "navServices"), sub: t(lang, "quickServicesSub") },
           { to: "/eligibility", icon: ShieldCheck, title: t(lang, "quickEligibilityTitle"), sub: t(lang, "quickEligibilitySub") },
@@ -133,7 +133,7 @@ export const DashboardPage: React.FC = () => {
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <Link key={item.to} to={item.to} className="card hover:shadow-elevated transition flex items-start gap-3">
+            <Link key={item.to} to={item.to} className="card h-full hover:shadow-elevated transition flex items-start gap-3">
               <span className="h-10 w-10 rounded-xl bg-teal-50 text-teal flex items-center justify-center shrink-0">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>

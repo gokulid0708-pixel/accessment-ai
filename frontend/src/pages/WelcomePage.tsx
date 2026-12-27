@@ -8,7 +8,6 @@ import {
   FileSpreadsheet,
   Mic,
   ShieldCheck,
-  Sparkles,
   Volume2,
 } from "lucide-react";
 import { useAccessibility } from "../contexts/AccessibilityContext";
@@ -48,16 +47,16 @@ export const WelcomePage: React.FC = () => {
       </a>
 
       <header className="bg-white border-b border-navy-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img src="/icon.svg" alt="" className="h-9 w-9 rounded-xl" />
-            <div>
-              <span className="font-bold text-navy text-base block leading-tight">{t(lang, "brand")}</span>
-              <span className="text-xs text-teal block">{t(lang, "tagline")}</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <img src="/icon.svg" alt="" className="h-9 w-9 rounded-xl shrink-0" />
+            <div className="min-w-0">
+              <span className="font-bold text-navy text-base block leading-tight truncate">{t(lang, "brand")}</span>
+              <span className="text-xs text-teal block truncate">{t(lang, "tagline")}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 shrink-0">
             <div role="group" aria-label={t(lang, "selectLanguage")} className="hidden sm:flex items-center gap-1 bg-surface p-1 rounded-xl border border-navy-100">
               {SUPPORTED_LANGUAGES.map((l) => (
                 <button
@@ -84,13 +83,8 @@ export const WelcomePage: React.FC = () => {
       </header>
 
       <main id="welcome-main" className="flex-1">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-100 px-3.5 py-1.5 text-xs font-semibold text-teal-800">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {t(lang, "hackathonBadge")}
-            </div>
-
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-navy leading-tight">
               {t(lang, "welcomeHeroTitleStart")}{" "}
               <span className="text-teal">{t(lang, "welcomeHeroTitleAccent")}</span>{" "}
@@ -172,8 +166,8 @@ export const WelcomePage: React.FC = () => {
           </div>
         </section>
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {[
               { icon: Mic, title: t(lang, "modVoiceTitle"), desc: t(lang, "modVoiceDesc"), to: "/assistant" },
               { icon: Compass, title: t(lang, "modServicesTitle"), desc: t(lang, "modServicesDesc"), to: "/services" },
@@ -182,7 +176,7 @@ export const WelcomePage: React.FC = () => {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <Link key={item.to} to={item.to} className="card hover:shadow-elevated transition group">
+                <Link key={item.to} to={item.to} className="card h-full flex flex-col hover:shadow-elevated transition group">
                   <div className="h-11 w-11 rounded-xl bg-teal-50 text-teal flex items-center justify-center mb-4">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>

@@ -37,18 +37,54 @@ beforeEach(() => {
 });
 
 describe("ACCESSMATE AI Frontend & Accessibility", () => {
-  it("renders Welcome landing page and passes axe-core critical accessibility checks", async () => {
+  it("renders Login page first at / when unauthenticated and passes axe-core checks", async () => {
     const { container } = renderWithProviders(<App />, "/");
-    // Wait past splash screen in test mode
-    await waitFor(
-      () => {
-        expect(screen.getByRole("heading", { name: /Public services explained clearly/i })).toBeInTheDocument();
-      },
-      { timeout: 2000 }
-    );
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /^Sign In$/i })).toBeInTheDocument();
+    });
     const results = await axe.run(container);
     const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
     expect(serious).toEqual([]);
+  });
+
+  it("redirects to Dashboard after successful login", async () => {
+    globalThis.fetch = vi.fn().mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/auth/login")) {
+        return {
+          ok: true,
+          headers: { get: () => "application/json" },
+          json: async () => ({
+            access_token: "test-jwt",
+            user: {
+              id: "u1",
+              full_name: "Kavitha Demo",
+              email: "kavitha@example.com",
+              role: "user",
+              is_admin: false,
+              preferred_language: "en",
+              saved_services: [],
+              recently_viewed: [],
+              onboarding_completed: true,
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        headers: { get: () => "application/json" },
+        json: async () => ({ items: [], categories: [], drafts: [], notifications: [], unread_count: 0 }),
+      };
+    }) as unknown as typeof fetch;
+
+    renderWithProviders(<App />, "/");
+    fireEvent.change(screen.getByLabelText(/Email address/i), { target: { value: "kavitha@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Password/i), { target: { value: "StrongPass123!" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Sign In$/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /Welcome back, Kavitha Demo/i })).toBeInTheDocument();
+    });
   });
 
   it("supports Tamil language switching during Onboarding and persists to document lang", async () => {
@@ -106,15 +142,16 @@ describe("ACCESSMATE AI Frontend & Accessibility", () => {
     }
   });
 
-  it("renders Welcome page entirely in Tamil when Tamil is selected", async () => {
+  it("renders Welcome page entirely in Tamil without the removed hackathon badge", async () => {
     localStorage.setItem(
       "accessmate_a11y_settings",
       JSON.stringify({ language: "ta", reduced_motion: true })
     );
-    renderWithProviders(<App />, "/");
+    renderWithProviders(<App />, "/welcome");
     await waitFor(() => {
       expect(screen.getAllByText(/தடைகள் இல்லாத தொழில்நுட்பம்/).length).toBeGreaterThan(0);
     });
+    expect(screen.queryByText(/KG HackForge/i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /AI உதவியாளருடன் பேசவும்/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /உள்நுழைய/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /தொடங்கவும்/ })).toBeInTheDocument();

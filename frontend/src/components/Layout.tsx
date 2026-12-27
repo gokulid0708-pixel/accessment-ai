@@ -61,7 +61,7 @@ export const Layout: React.FC = () => {
 
   const handleLogout = async () => {
     await logout();
-    navigate("/");
+    navigate("/login");
   };
 
   return (
@@ -173,13 +173,13 @@ export const Layout: React.FC = () => {
                 <img src="/icon.svg" alt="" className="h-8 w-8 rounded-lg" />
                 <span className="font-bold text-navy truncate">ACCESSMATE AI</span>
               </Link>
-              <span className="hidden lg:inline-flex items-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-100">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden xl:inline-flex items-center gap-2 text-xs font-medium text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-100 whitespace-nowrap">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {t(lang, "privacyNotice")}
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               {/* Quick language selector */}
               <div className="flex items-center gap-1 rounded-xl border border-navy-100 bg-surface px-2 min-h-[40px]">
                 <Languages className="h-4 w-4 text-teal shrink-0" aria-hidden="true" />

@@ -14,28 +14,59 @@ const AuthCardShell: React.FC<{
   subtitle: string;
   badge?: string;
   children: React.ReactNode;
-}> = ({ title, subtitle, badge, children }) => (
-  <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-4">
-    <div className="w-full max-w-md card p-6 sm:p-8 shadow-elevated space-y-5">
-      <div className="flex items-center gap-3">
-        <Link to="/" className="shrink-0">
-          <img src="/icon.svg" alt="ACCESSMATE AI" className="h-10 w-10 rounded-xl" />
+}> = ({ title, subtitle, badge, children }) => {
+  const { settings, setLanguage } = useAccessibility();
+  const lang = settings.language;
+
+  return (
+    <div className="min-h-screen bg-surface text-navy flex flex-col">
+      <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <Link to="/welcome" className="flex items-center gap-2.5 min-w-0">
+          <img src="/icon.svg" alt="" className="h-9 w-9 rounded-xl shrink-0" />
+          <div className="min-w-0">
+            <span className="block font-bold text-navy text-sm leading-tight truncate">{t(lang, "brand")}</span>
+            <span className="block text-xs text-teal leading-tight truncate">{t(lang, "tagline")}</span>
+          </div>
         </Link>
-        <div>
-          <h1 className="text-xl font-bold text-navy">{title}</h1>
-          <p className="text-xs text-slate-600">{subtitle}</p>
+        <div role="group" aria-label={t(lang, "selectLanguage")} className="flex items-center gap-1 bg-white p-1 rounded-xl border border-navy-100 shadow-card">
+          {SUPPORTED_LANGUAGES.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              onClick={() => setLanguage(l.code)}
+              aria-pressed={lang === l.code}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition min-h-[34px] ${
+                lang === l.code ? "bg-navy text-white" : "text-navy hover:bg-surface"
+              }`}
+            >
+              {l.nativeName}
+            </button>
+          ))}
         </div>
-      </div>
-      {badge && (
-        <div className="rounded-xl bg-accent-50 border border-accent-100 px-3 py-2 text-xs font-semibold text-accent-700 flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{badge}</span>
+      </header>
+
+      <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-md card p-6 sm:p-8 shadow-elevated space-y-5">
+          <div className="text-center space-y-1.5">
+            <h1 className="text-2xl font-bold text-navy tracking-tight">{title}</h1>
+            <p className="text-sm text-slate-600 leading-relaxed">{subtitle}</p>
+          </div>
+          {badge && (
+            <div className="rounded-xl bg-accent-50 border border-accent-100 px-3.5 py-2.5 text-xs font-semibold text-accent-700 flex items-start gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{badge}</span>
+            </div>
+          )}
+          {children}
         </div>
-      )}
-      {children}
+      </main>
+
+      <footer className="py-4 px-4 text-center text-xs text-slate-500">
+        {t(lang, "privacyNotice")}
+      </footer>
     </div>
-  </div>
-);
+  );
+};
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
