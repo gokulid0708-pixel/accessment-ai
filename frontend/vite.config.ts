@@ -12,4 +12,15 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          "ui-vendor": ["framer-motion", "lucide-react"],
+          "data-vendor": ["@tanstack/react-query", "react-hook-form", "@hookform/resolvers", "zod"],
+        },
+      },
+    },
+  },
 });
