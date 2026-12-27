@@ -12,7 +12,7 @@
     "lint": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=20 <25"
+    "node": ">=20"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -28,6 +28,7 @@
     "zod": "^3.24.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",

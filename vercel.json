@@ -1,5 +1,5 @@
 {
-  "installCommand": "npm install --prefix frontend --no-audit --no-fund --legacy-peer-deps",
+  "installCommand": "npm install --prefix frontend --no-audit --no-fund",
   "buildCommand": "npm run --prefix frontend build",
   "outputDirectory": "frontend/dist",
   "framework": "vite",
