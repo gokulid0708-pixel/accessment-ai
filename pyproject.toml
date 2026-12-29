@@ -5,3 +5,10 @@ addopts = "-ra"
 filterwarnings = [
     "ignore:Using `httpx` with `starlette.testclient` is deprecated:DeprecationWarning",
 ]
+
+[tool.pyrefly]
+search-path = ["backend"]
+python-interpreter-path = "backend/.venv/Scripts/python.exe"
+project-includes = ["backend", "api"]
+project-excludes = ["**/node_modules", "**/__pycache__", "**/.venv"]
+
