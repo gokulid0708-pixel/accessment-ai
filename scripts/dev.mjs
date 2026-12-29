@@ -39,9 +39,9 @@ function log(tag, color, line) {
   }
 }
 
-function findUvicorn() {
-  const winVenv = path.join(BACKEND_DIR, ".venv", "Scripts", "uvicorn.exe");
-  const unixVenv = path.join(BACKEND_DIR, ".venv", "bin", "uvicorn");
+function findBackendPython() {
+  const winVenv = path.join(BACKEND_DIR, ".venv", "Scripts", "python.exe");
+  const unixVenv = path.join(BACKEND_DIR, ".venv", "bin", "python");
   if (IS_WIN && fs.existsSync(winVenv)) return winVenv;
   if (!IS_WIN && fs.existsSync(unixVenv)) return unixVenv;
   return null;
@@ -113,20 +113,20 @@ async function main() {
   console.log(`\n${colors.bold}ACCESSMATE AI — Single Localhost Dev Launcher${colors.reset}\n`);
 
   if (runBackend) {
-    const uvicorn = findUvicorn();
-    if (!uvicorn) {
+    const pythonExe = findBackendPython();
+    if (!pythonExe) {
       log(
         "BACKEND",
         colors.red,
-        "Python virtualenv uvicorn not found at backend/.venv. Run: python -m venv backend/.venv && backend\\.venv\\Scripts\\pip install -r backend/requirements.txt"
+        "Python virtualenv not found at backend/.venv. Run: python -m venv backend/.venv && backend\\.venv\\Scripts\\pip install -r backend/requirements.txt"
       );
       process.exit(1);
     }
 
     log("BACKEND", colors.cyan, "Starting FastAPI backend on http://127.0.0.1:8000 ...");
     const backendProc = spawn(
-      uvicorn,
-      ["app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      pythonExe,
+      ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
       { cwd: BACKEND_DIR, stdio: ["ignore", "pipe", "pipe"], windowsHide: true }
     );
     children.push(backendProc);
