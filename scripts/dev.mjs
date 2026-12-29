@@ -150,7 +150,7 @@ async function main() {
   if (runFrontend) {
     const vite = findVite();
     if (!vite) {
-      log("FRONTEND", colors.red, "Vite not found in frontend/node_modules. Run: pnpm --dir frontend install");
+      log("FRONTEND", colors.red, "Vite not found in frontend/node_modules. Run: npm install --prefix frontend");
       shutdown(1);
       return;
     }

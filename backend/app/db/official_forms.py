@@ -19,6 +19,7 @@ from typing import Any
 OFFICIAL_FORM_TEMPLATES: list[dict[str, Any]] = [
     {
         "id": "tpl-income-certificate",
+        "form_code": "REV-INC-01",
         "service_id": "svc-income-certificate",
         "service_slug": "income_certificate",
         "department": {
@@ -217,6 +218,7 @@ OFFICIAL_FORM_TEMPLATES: list[dict[str, Any]] = [
     },
     {
         "id": "tpl-senior-pension",
+        "form_code": "SWD-OAP-02",
         "service_id": "svc-senior-pension",
         "service_slug": "senior_citizen_pension",
         "department": {
@@ -271,6 +273,7 @@ OFFICIAL_FORM_TEMPLATES: list[dict[str, Any]] = [
     },
     {
         "id": "tpl-scholarship",
+        "form_code": "NSP-PMS-03",
         "service_id": "svc-scholarship",
         "service_slug": "post_matric_scholarship",
         "department": {
@@ -321,6 +324,7 @@ OFFICIAL_FORM_TEMPLATES: list[dict[str, Any]] = [
     },
     {
         "id": "tpl-aadhaar-address",
+        "form_code": "UID-ADR-04",
         "service_id": "svc-aadhaar-address",
         "service_slug": "aadhaar_address_update",
         "department": {

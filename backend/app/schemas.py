@@ -237,6 +237,18 @@ class FormGeneratePdfRequest(BaseModel):
     language: LanguageCode = "en"
     user_approved: bool = False
     is_practice_mode: bool = False
+    place: str | None = Field(default=None, max_length=120)
+    declaration_date: str | None = Field(default=None, max_length=20)
+    signature_data_url: str | None = Field(default=None, max_length=350_000)
+
+    @field_validator("signature_data_url")
+    @classmethod
+    def validate_signature(cls, v: str | None) -> str | None:
+        if v is None or v == "":
+            return None
+        if not v.startswith("data:image/png;base64,"):
+            raise ValueError("Signature must be a valid PNG data URL.")
+        return v
 
 
 # ---------------------------------------------------------------------------

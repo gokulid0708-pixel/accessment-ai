@@ -240,7 +240,11 @@ def test_smart_form_extract_validate_draft_and_pdf(client: TestClient):
     )
     assert blocked.status_code == 400
 
-    # With approval -> valid PDF bytes
+    # With approval + signature + place/date -> valid PDF bytes
+    sample_sig = (
+        "data:image/png;base64,"
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    )
     pdf_resp = client.post(
         "/api/forms/generate-pdf",
         headers=headers,
@@ -249,11 +253,27 @@ def test_smart_form_extract_validate_draft_and_pdf(client: TestClient):
             "draft_id": draft_id,
             "values": valid_vals,
             "user_approved": True,
+            "place": "Coimbatore",
+            "declaration_date": "29/12/2026",
+            "signature_data_url": sample_sig,
         },
     )
     assert pdf_resp.status_code == 200
     assert pdf_resp.headers["content-type"] == "application/pdf"
     assert pdf_resp.content.startswith(b"%PDF")
+
+    # Reject non-PNG signature data URLs
+    bad_sig = client.post(
+        "/api/forms/generate-pdf",
+        headers=headers,
+        json={
+            "template_id": "tpl-income-certificate",
+            "values": valid_vals,
+            "user_approved": True,
+            "signature_data_url": "data:text/html,<script>alert(1)</script>",
+        },
+    )
+    assert bad_sig.status_code == 422
 
 
 def test_document_upload_explain_and_ownership_isolation(client: TestClient):

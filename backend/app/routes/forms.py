@@ -175,6 +175,9 @@ async def generate_pdf(
         template=template,
         values=validation["normalized_values"],
         is_practice_mode=payload.is_practice_mode,
+        place=payload.place,
+        declaration_date=payload.declaration_date,
+        signature_data_url=payload.signature_data_url,
     )
 
     if user and payload.draft_id:

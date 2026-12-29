@@ -147,3 +147,30 @@ html.reduced-motion *::after {
     @apply inline-flex items-center gap-1 rounded-full bg-accent-50 px-2.5 py-1 text-xs font-semibold text-accent-700 border border-accent-100;
   }
 }
+
+/* Official Paper Form print layout */
+@media print {
+  header,
+  nav,
+  aside,
+  footer,
+  .skip-link,
+  .print-hide {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11px !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  .official-form-sheet {
+    box-shadow: none !important;
+    border-color: #1e3a5f !important;
+    padding: 12px !important;
+  }
+}

@@ -103,6 +103,7 @@ export interface FormDocItem {
 
 export interface FormTemplate {
   id: string;
+  form_code?: string;
   service_id: string;
   service_slug: string;
   department?: Record<string, string>;
