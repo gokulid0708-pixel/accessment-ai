@@ -1,5 +1,5 @@
 /* ACCESSMATE AI Offline-Friendly Service Worker (Network-first HTML, Public API Cache) */
-const CACHE_NAME = "accessmate-ai-v2";
+const CACHE_NAME = "accessmate-ai-v3";
 const APP_SHELL = ["/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {

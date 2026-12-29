@@ -166,7 +166,8 @@ accessmate-ai/
 ├── .env.example                  # Environment variable template
 ├── docker-compose.yml            # Full-stack local container setup
 ├── package.json                  # Root orchestration scripts
-├── pyproject.toml                # pytest configuration
+├── pyrefly.toml                  # Pyrefly type-checker path & venv config
+├── pytest.ini                    # pytest configuration
 ├── render.yaml                   # Render backend deployment blueprint
 ├── requirements.txt              # Root Python deps for Vercel serverless functions
 └── vercel.json                   # Vercel build, routing & security headers config
